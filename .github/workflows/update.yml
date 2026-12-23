@@ -1,4 +1,4 @@
-# Met à jour les manifestes depuis les releases signées (Sigstore) de T2DECODE.
+# Met à jour les manifestes (T2DECODE, TDC Studio, T2C Phantom) depuis les releases GitHub.
 name: Mise à jour
 
 on:
@@ -25,9 +25,11 @@ jobs:
         run: python3 -I scripts/update.py
       - name: Commit
         run: |
-          git diff --quiet && exit 0
-          v=$(python3 -c "import json;print(json.load(open('bucket/t2decode.json'))['version'])")
+          git add -A bucket
+          git diff --cached --quiet && exit 0
+          msg=$(git diff --cached --name-only | while read -r f; do
+            printf '%s %s ' "$(basename "$f" .json)" "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['version'])" "$f")"; done)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "t2decode: $v"
+          git commit -m "mise à jour : $msg"
           git push

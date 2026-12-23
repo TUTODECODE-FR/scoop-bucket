@@ -1,0 +1,23 @@
+{
+    "version": "2.7.3",
+    "description": "Réseau de pairs pseudonymes pour consulter des sites signés (pré-version).",
+    "homepage": "https://tutodecode.org/projets/t2c-phantom/",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/TUTODECODE-FR/T2C-Phantom/releases/download/v2.7.3/T2C-Phantom-Windows-amd64.zip",
+            "hash": "16088ade795add4caf3f3ee8f05672b4a7f244606bcd47c9a933a495653a8233"
+        }
+    },
+    "shortcuts": [
+        [
+            "T2C-Phantom.exe",
+            "T2C Phantom"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/TUTODECODE-FR/T2C-Phantom/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v([\\d.]+)"
+    }
+}
