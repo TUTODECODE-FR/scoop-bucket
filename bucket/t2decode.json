@@ -1,0 +1,31 @@
+{
+    "version": "1.0.17",
+    "description": "Apprendre les réseaux, Linux et la cybersécurité hors ligne : cours, atelier réseau, terminal et simulations CTF.",
+    "homepage": "https://tutodecode.org/t2decode/",
+    "license": "GPL-3.0-only,CC-BY-NC-SA-4.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/TUTODECODE-FR/T2DECODE/releases/download/v1.0.17/T2DECODE-Windows.zip",
+            "hash": "e4cdfc704e649ef672487b75ddaf3d06f6fde62a80afe934b303061c6b7f4803"
+        }
+    },
+    "shortcuts": [
+        [
+            "T2DECODE.exe",
+            "T2DECODE"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/TUTODECODE-FR/T2DECODE"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/TUTODECODE-FR/T2DECODE/releases/download/v$version/T2DECODE-Windows.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
